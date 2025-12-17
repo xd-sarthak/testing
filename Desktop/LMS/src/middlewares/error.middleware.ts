@@ -1,7 +1,7 @@
-import { NextFunction,Request,Response } from "express";
+import { ErrorRequestHandler } from "express";
 import { ApiError } from "../util/APIerror.js";
 
-const errorHandler = (err: any, req: Request, res: Response, next: NextFunction) => {
+const errorHandler: ErrorRequestHandler = (err, req, res, next) => {
 
   // Handle Mongoose CastError (e.g., invalid ObjectId)
   if (err.name === "CastError") {
@@ -28,11 +28,10 @@ const errorHandler = (err: any, req: Request, res: Response, next: NextFunction)
 
   // Fallback: if not an ApiError, convert it
   if (!(err instanceof ApiError)) {
-    err = new ApiError(500, err.message || "Internal Server Error");
+    err = new ApiError(500, (err as any).message || "Internal Server Error");
   }
 
-  
-  return res.status(err.statusCode).json({
+  res.status(err.statusCode).json({
     success: false,
     message: err.message,
     errors: err.errors,
