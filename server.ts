@@ -12,6 +12,10 @@ app.get("/test", (req, res) => {
   res.status(200).json({ success: true, message: "API working" });
 });
 
+app.get("/health",(req,res) => {
+    res.status(200).json({ success: true, message: "API working" });
+})
+
 
 connectDB()
 .then( () => {
